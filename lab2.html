@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9주차 실습 2 · 202378008 채수혁</title>
+  <style>
+    /* 공통: 페이지 기본 모양 */
+    body { font-family: "Malgun Gothic", sans-serif; margin: 0; padding: 24px; background: #f7fbfe; color: #1d3557; line-height: 1.6; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .q { background: #cfe8f7; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; }
+    footer { background: #ece2c6; color: #5c4b2e; text-align: center; padding: 12px; font-size: 13px; margin: 28px -24px -24px; }
+
+    /*
+    실습 2 · 기본
+    문제: ul을 가로 내비게이션 메뉴로 만드세요. 점(•)과 기본 들여쓰기를 없애고, li를 가로로 20px 간격으로 늘어놓고, 링크의 밑줄을 없앤 뒤 마우스를 올리면 색이 바뀌게 하세요.
+    */
+    .menu {
+      display: flex;          /* li를 가로로 */
+      gap: 20px;              /* 20px 간격 */
+      list-style: none;       /* 점(•) 없애기 */
+      padding: 0;             /* 기본 들여쓰기 없애기 */
+      margin: 0;
+    }
+    nav {
+      background: #fff;
+      border: 1px solid #c9dcea;
+      border-radius: 10px;
+      padding: 14px 20px;
+    }
+    .menu a {
+      text-decoration: none;  /* 밑줄 없애기 */
+      color: #1d3557;
+      font-weight: bold;
+      transition: color .2s;
+    }
+    .menu a:hover { color: #e07a2f; }   /* 마우스 올리면 색 변경 */
+
+    /* 메뉴를 누르면 해당 칸만 보이게 (:target) */
+    .panel {
+      display: none;
+      background: #fff;
+      border: 1px solid #c9dcea;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 19px; color: #2a6f97; }
+    .panel:target { display: block; }               /* 누른 칸 보이기 */
+    #about { display: block; }                      /* 처음엔 자기소개가 보임 */
+    .panel:target ~ #about,
+    #interest:target ~ #about { display: none; }    /* 다른 칸을 누르면 자기소개 숨김 */
+    #contact a { color: #2a6f97; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>실습 2 · 가로 내비게이션</h1>
+  <p class="q">ul을 가로 내비게이션 메뉴로 만들고, 메뉴를 누르면 해당 내용이 보이게 했습니다.</p>
+
+  <nav aria-label="자기소개 메뉴">
+    <ul class="menu">
+      <li><a href="#about">자기소개</a></li>
+      <li><a href="#interest">관심사</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </nav>
+
+  <!-- 관심사·연락처를 자기소개보다 앞에 두어야 ~ 선택자로 자기소개를 숨길 수 있음 -->
+  <section class="panel" id="interest">
+    <h2>관심사</h2>
+    <ul>
+      <li>Unity 게임 개발</li>
+      <li>사이클링 (운동)</li>
+      <li>게임</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2>연락처</h2>
+    <p>이메일: <a href="mailto:jack0819@hs.ac.kr">jack0819@hs.ac.kr</a></p>
+    <p>전화: <a href="tel:010-1234-5678">010-1234-5678</a></p>
+  </section>
+
+  <section class="panel" id="about">
+    <h2>자기소개</h2>
+    <p>Unity를 통해 공포게임을 만들고 있는 소프트웨어학과 채수혁입니다.
+    웹프로그래밍이라는 수업을 통해 웹페이지를 꾸미고 나만의 페이지를 만들고 싶습니다.</p>
+  </section>
+
+  <footer>&copy; 202378008 채수혁 · 소프트웨어학과</footer>
+</body>
+</html>
